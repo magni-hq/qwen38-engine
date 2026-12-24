@@ -29,7 +29,7 @@ we made with this prompt:
 | 8 | 256 of 256 | 48.7 s | 18.0 s | 35.3 s | 273,116 |
 
 The clock starts when the requests are sent. Before that the server loads the model and answers a warm-up round. All 256 had started writing
-within 2.2 seconds in every run. The prompt asks for pages under 60 lines; pages of up to 80 lines took 54 to 65 seconds.
+within 2.2 seconds in every run. The prompt asks for pages under 60 lines; pages of up to 80 lines took up to 65 seconds.
 
 ### The same websites on other engines
 
@@ -49,7 +49,7 @@ The same model, card type and 256 prompts, two runs per setup, on 24 December 20
 | SGLang 1.0.1, no drafting | 129.7 and 139.5 s |
 | vLLM 0.35, DFlash2 | 139.1 and 146.8 s |
 
-Every setup but vLLM without drafting ran out of memory for all 256 requests at once, so some requests waited for a place. Two runs had one or two
+In every setup but vLLM without drafting, some of the 256 requests waited for a place. Two runs had one or two
 pages that hit the length limit unfinished. These results are for Qwen3.8-27B only; other models run at other speeds.
 
 ### Chat
