@@ -1,6 +1,6 @@
 # qwen38-engine
 
-**256 websites at the same time, all done in under a minute, on one GPU.**
+**Qwen3.8-27B writes 256 websites at the same time, all done in under a minute, on one GPU.**
 
 This is an inference engine for [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), Alibaba's open model, on one NVIDIA RTX PRO 6000
 Blackwell (96 GB). It answers up to 256 requests at once through the usual OpenAI chat format.
@@ -30,6 +30,27 @@ we made with this prompt:
 
 The clock starts when the requests are sent. Before that the server loads the model and answers a warm-up round. All 256 had started writing
 within 2.2 seconds in every run. The prompt asks for pages under 60 lines; pages of up to 80 lines took 54 to 65 seconds.
+
+### The same websites on other engines
+
+The same model, card type and 256 prompts, two runs per setup, on 24 December 2026:
+
+| Engine | All 256 done |
+|---|---:|
+| **This engine** | **46.3 to 53.8 s** (8 runs) |
+| vLLM 0.35, MTP 2 | 92.7 and 111.2 s |
+| vLLM 0.35, MTP 3, more memory | 96.6 and 98.4 s |
+| vLLM 0.35, MTP 2, more memory | 97.7 and 100.7 s |
+| vLLM 0.35, MTP 1, more memory | 99.4 and 100.7 s |
+| vLLM 0.35, no drafting | 112.2 and 118.2 s |
+| SGLang 0.5.22, DFlash2, with hanxiao's speed patches | 115.4 and 119.2 s |
+| SGLang 1.0.1, DFlash2 | 117.7 and 118.6 s |
+| vLLM 0.35, no drafting, more memory | 118.9 and 121.7 s |
+| SGLang 1.0.1, no drafting | 129.7 and 139.5 s |
+| vLLM 0.35, DFlash2 | 139.1 and 146.8 s |
+
+Every setup but vLLM without drafting ran out of memory for all 256 requests at once, so some requests waited for a place. Two runs had one or two
+pages that hit the length limit unfinished. These results are for Qwen3.8-27B only; other models run at other speeds.
 
 ### Chat
 
