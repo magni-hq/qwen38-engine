@@ -1,0 +1,14 @@
+Copyright 2026 Magni
+
+This engine runs models made by others. None of their weights are in this repository; they are downloaded from Hugging Face:
+- Qwen3.8-27B by Alibaba's Qwen team, in NVIDIA's NVFP4 version (nvidia/Qwen3.8-27B-NVFP4)
+- the DFlash2 draft model by z-lab (z-lab/Qwen3.8-27B-DFlash2)
+
+Written for this repository, following published work by others:
+- DFlash2 speculative decoding: z-lab
+- 16-bit recurrent state with row scales: TensorRT-LLM pull request 22204
+- replaying accepted tokens instead of storing states: ReplaySSM
+- the scale layout of NVFP4 weights: FlashInfer
+
+q38e/glu.cu is compiled against NVIDIA CUTLASS (BSD-3-Clause), using the copy that comes with FlashInfer. No CUTLASS source is
+included here; a compiled binary that you pass on needs CUTLASS's own notice.
